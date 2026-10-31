@@ -50,8 +50,8 @@ int find_file(int get_largest, char *result, size_t size) {
        if(!S_ISREG(st.st_mode)) continue; 
 
 
-       int new_large = want_largest ? (st.st_size > best_size) : (st.st_size < best_size);
-       if (!found || better) {
+       int new_large = get_largest_largest ? (st.st_size > best_size) : (st.st_size < best_size);
+       if (!found || new_large) {
            best_size = st.st_size;
            strncpy(result, entry->d_name, size - 1);
            result[size - 1] = '\0';
