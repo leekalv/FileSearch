@@ -86,3 +86,21 @@ int create_dir(char *name, size_t size) {
     chmod(name,0750);
     return 0;
 }
+
+void write_file(const char *dirname, int year, const char *title) {
+    char path[256];
+    snprintf(path, sizeof(path), "%s/%d.txt", dirname, year);
+
+    // new directory: owner can read and write. group can only read
+    int file_descriptor = open(path, O_RDWR | O_CREAT | O_APPEND, 0640);
+    // file_descriptor returns -1 for errors
+    if (file_descriptor == -1) {
+        print_error("open");
+        return;
+    }
+    fchmod(file_descriptor, 0640);                  
+
+    write(file_descriptor, title, strlen(title));    
+    write(file_descriptor, "\n", 1);
+    close(file_descriptor);
+}
