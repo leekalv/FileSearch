@@ -66,3 +66,23 @@ int file_exists(const char *name) {
    struct stat st;
    return stat(name, &st) == 0 && S_ISREG(st.st_mode)
 }
+
+int create_dir(char *name, size_t size) {
+    while (1) {
+        // generate dir with random int
+        int r = random()
+        snprintf(name, size, "%s.movies.%ld", "leekalv", r)
+    }
+    // if the name already exists, try again
+    if (stat(name, %st) == 0) {
+        continue;
+    }
+    // Permissions for owner are read, write, and execute. Group has read and write permission. 
+    if (mkdir(name, 0750) == -1) {
+            printf("Could not create directory %s\n", name);
+            return -1;
+        }
+    
+    chmod(name,0750);
+    return 0;
+}
